@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>GO CRM — Propunere pentru BRODETCHI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080C14;
+  --bg-soft:#0B1019;
+  --card:#0F1623;
+  --card-2:#141D2E;
+  --line:rgba(255,255,255,0.08);
+  --primary:#6E9BF2;
+  --primary-2:#3B6FD4;
+  --gold:#D6AC55;
+  --danger:#F2768C;
+  --text:#EAF0FA;
+  --muted:#8492AD;
+  --grad:linear-gradient(135deg,#7FA8F4 0%,#3B6FD4 100%);
+  --grad-gold:linear-gradient(135deg,#E8CB7E,#C8902F);
+  --red:#E8362D;
+  --green:#7FBF9E;
+  --gold-soft:rgba(214,172,85,.35);
+  --font-h:'Cormorant Garamond',Georgia,serif;
+  --font-b:'Inter',system-ui,sans-serif;
+}
+.slash{color:var(--red);font-style:normal;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow:hidden;}
+.slide-deck{position:relative;width:100vw;height:100vh;overflow:hidden;}
+@media(min-width:769px){
+  .slide-deck{max-width:calc(100vh*16/9);max-height:calc(100vw*9/16);margin:auto;position:absolute;inset:0;box-shadow:0 0 120px rgba(0,0,0,.6);}
+}
+.slide{position:absolute;width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:66px 7% 58px;opacity:0;visibility:hidden;transition:opacity .45s ease;background:radial-gradient(120% 120% at 80% 0%,#0C1320 0%,var(--bg) 55%);overflow:hidden;}
+.slide.active{opacity:1;visibility:visible;}
+.slide-content{width:100%;max-width:1180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;margin:auto 0;}
+
+h1,h2,h3{font-family:var(--font-h);}
+.eyebrow{font-family:var(--font-b);letter-spacing:.28em;text-transform:uppercase;font-size:clamp(11px,1.1vw,13px);color:var(--gold);font-weight:500;margin-bottom:4px;}
+.slide-title{font-size:clamp(28px,4.6vw,54px);line-height:1.08;font-weight:700;}
+.grad{color:var(--gold);font-style:italic;-webkit-text-fill-color:var(--gold);}
+.grad-gold{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.subtitle{font-size:clamp(14px,1.7vw,19px);color:var(--muted);max-width:820px;line-height:1.5;font-weight:400;}
+.section-h{font-size:clamp(24px,3.4vw,42px);font-weight:600;line-height:1.15;}
+p,li{font-size:clamp(14px,1.4vw,18px);}
+
+.grid{display:grid;gap:18px;width:100%;}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.card{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:16px;padding:22px 20px;text-align:left;position:relative;overflow:hidden;}
+.card .ic{display:inline-flex;margin-bottom:10px;color:var(--gold);}
+.card .ic svg{width:25px;height:25px;display:block;}
+.card h3{font-family:var(--font-b);font-size:clamp(14.5px,1.5vw,18px);font-weight:600;margin-bottom:6px;}
+.card p{color:var(--muted);font-size:clamp(12.5px,1.25vw,15.5px);line-height:1.45;}
+.grid.compact{gap:8px;}
+.grid.compact .card{padding:10px 12px;}
+.grid.compact .card .ic{margin-bottom:3px;}
+.grid.compact .card .ic svg{width:15px;height:15px;}
+.grid.compact .card h3{font-size:clamp(12px,1.15vw,14px);margin-bottom:3px;line-height:1.2;}
+.grid.compact .card p{font-size:clamp(10px,.95vw,12px);line-height:1.26;}
+.card.hl{border-color:rgba(214,172,85,.5);box-shadow:0 0 0 1px rgba(214,172,85,.15),0 20px 50px -20px rgba(214,172,85,.35);}
+.card.hl .ic{color:var(--gold);}
+.card .topbar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-gold);}
+
+.stats{display:flex;gap:34px;flex-wrap:wrap;justify-content:center;}
+.stat{text-align:center;}
+.stat .n{font-family:var(--font-h);font-size:clamp(32px,4.6vw,54px);font-weight:600;line-height:1;}
+.stat .l{color:var(--muted);font-size:clamp(12px,1.2vw,15px);margin-top:6px;}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px;text-align:left;position:relative;}
+.step .num{font-family:var(--font-h);font-size:16px;font-weight:700;color:var(--bg);background:var(--grad-gold);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.step h3{font-family:var(--font-b);font-size:clamp(14px,1.4vw,18px);font-weight:600;margin-bottom:6px;}
+.step p{color:var(--muted);font-size:clamp(12px,1.2vw,14.5px);line-height:1.4;}
+
+.price-card{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:18px;padding:24px 22px;text-align:left;display:flex;flex-direction:column;gap:12px;}
+.price-card.featured{border-color:var(--gold);box-shadow:0 24px 60px -24px rgba(214,172,85,.45);transform:translateY(-6px);}
+.price-card .tier{font-family:var(--font-b);font-size:18px;font-weight:700;}
+.price-card .amt{font-family:var(--font-h);font-size:clamp(26px,3vw,36px);font-weight:600;}
+.price-card .amt small{font-size:14px;color:var(--muted);font-weight:400;font-family:var(--font-b);}
+.price-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+.price-card li{font-size:clamp(12.5px,1.2vw,15px);color:var(--text);display:flex;gap:8px;align-items:flex-start;}
+.price-card li::before{content:"✓";color:var(--gold);font-weight:700;}
+.badge{position:absolute;top:14px;right:14px;background:var(--grad-gold);color:#080C14;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;font-family:var(--font-b);}
+
+.row-list{display:flex;flex-direction:column;gap:12px;width:100%;max-width:860px;}
+.row{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;}
+.row .x{color:var(--danger);font-size:19px;line-height:1.3;font-weight:700;}
+.row .v{color:var(--gold);font-size:19px;line-height:1.3;}
+.row .t{flex:1;}
+.row .t strong{display:block;font-size:clamp(14px,1.4vw,18px);font-weight:600;}
+.row .t span{color:var(--muted);font-size:clamp(12.5px,1.2vw,15px);}
+
+.chart-box{width:min(92%,720px);height:clamp(220px,38vh,360px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 14px;}
+.note{color:var(--muted);font-size:clamp(11px,1.05vw,13px);font-style:italic;}
+
+.cta-btn{display:inline-block;background:var(--grad);color:#fff;font-family:var(--font-b);font-weight:600;letter-spacing:.06em;font-size:clamp(14px,1.5vw,18px);padding:16px 34px;border-radius:999px;margin-top:8px;text-transform:uppercase;}
+.contact{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:clamp(13px,1.3vw,16px);margin-top:10px;align-items:center;}
+.contact b{color:var(--text);font-weight:600;}
+.contact .ico{width:14px;height:14px;vertical-align:-2px;margin-right:5px;color:var(--gold);}
+
+.kicker{font-family:var(--font-b);display:inline-flex;align-items:center;gap:8px;background:rgba(214,172,85,.1);border:1px solid var(--gold-soft);color:var(--gold);padding:6px 14px;border-radius:999px;font-size:clamp(11px,1.1vw,13px);font-weight:500;letter-spacing:.06em;}
+
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;font-size:clamp(11px,1.25vw,15.5px);}
+.cmp th,.cmp td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);}
+.cmp thead th{font-family:var(--font-h);font-size:clamp(12px,1.4vw,17px);font-weight:600;color:var(--text);}
+.cmp .dim{color:var(--muted);font-weight:500;font-family:var(--font-b);}
+.cmp .col-us{background:linear-gradient(180deg,rgba(214,172,85,.12),rgba(214,172,85,.04));}
+.cmp thead .col-us{background:rgba(214,172,85,.2);border-top-left-radius:12px;border-top-right-radius:12px;color:var(--gold);}
+.cmp tbody tr:last-child td{border-bottom:none;}
+.cmp .yes{color:var(--green);font-weight:700;}
+.cmp .no{color:var(--danger);font-weight:700;}
+.cmp .col-us td{font-weight:600;}
+@media(max-width:480px){.cmp th,.cmp td{padding:7px 6px;}}
+
+.logo-lockup{display:inline-flex;align-items:center;gap:14px;}
+.logo-badge{width:clamp(54px,7vw,74px);height:auto;border-radius:50%;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);}
+.logo-word{font-family:var(--font-h);font-weight:600;font-size:clamp(22px,2.8vw,32px);letter-spacing:.05em;color:var(--text);}
+.logo-word em{font-style:italic;color:var(--gold);font-weight:500;}
+.logo-corner{position:absolute;top:22px;left:30px;display:flex;align-items:center;gap:8px;opacity:.95;z-index:5;}
+.logo-corner .lc-badge{width:26px;height:26px;border-radius:50%;}
+.logo-corner .lc-word{font-family:var(--font-h);font-weight:600;font-size:16px;letter-spacing:.05em;color:var(--text);}
+.logo-corner .lc-word em{font-style:italic;color:var(--gold);font-weight:500;}
+@media(max-width:480px){.logo-corner{top:14px;left:16px;}.logo-corner .lc-word{font-size:13px;}.logo-corner .lc-badge{width:22px;height:22px;}}
+
+.client-corner{position:absolute;top:22px;right:30px;display:flex;align-items:center;gap:8px;font-family:var(--font-b);font-weight:600;font-size:12px;color:var(--muted);letter-spacing:.03em;z-index:5;}
+.client-corner b{color:var(--text);}
+@media(max-width:480px){.client-corner{top:14px;right:16px;font-size:10px;gap:6px;}}
+
+.brod-mark{display:inline-flex;align-items:center;gap:.28em;font-family:var(--font-h);font-weight:700;letter-spacing:.14em;color:#EDE6DB;}
+.brod-mark::after{content:"";width:.42em;height:.42em;border-radius:2px;background:#E0A93E;}
+.brod-mark.lg{font-size:24px;}
+.brod-mark.sm{font-size:14px;}
+
+.pipeline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px;}
+.pipeline .ph{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:clamp(11px,1.1vw,14px);font-weight:600;}
+.pipeline .ph.done{border-color:var(--gold-soft);color:var(--gold);}
+.pipeline .ph.now{background:var(--grad-gold);color:#06121F;border:none;font-weight:700;}
+.pipeline .arr{color:var(--muted);font-size:13px;}
+
+.org{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;margin-top:10px;}
+.org-head{background:var(--grad-gold);color:#06121F;font-family:var(--font-h);font-weight:700;padding:10px 28px;border-radius:12px;font-size:clamp(16px,1.7vw,22px);}
+.org-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;}
+.org-node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;}
+.org-node b{display:block;font-family:var(--font-b);font-weight:600;font-size:clamp(12px,1.2vw,15px);}
+.org-node span{color:var(--muted);font-size:clamp(10px,1vw,12.5px);}
+@media(max-width:768px){.org-row{grid-template-columns:repeat(2,1fr);}}
+
+@media(max-width:768px){
+  .g3,.g4,.steps{grid-template-columns:1fr 1fr;}
+  .g2{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .g3,.g4,.steps,.g2{grid-template-columns:1fr;}
+  .stats{gap:18px;}
+}
+
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--grad-gold);transition:width .3s;z-index:1000;}
+.nav-controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;z-index:1000;}
+.nav-btn{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:17px;transition:.2s;}
+.nav-btn:hover{background:rgba(214,172,85,.25);}
+.slide-counter{color:var(--muted);font-size:13px;font-family:var(--font-h);}
+.animate-stagger>*{opacity:0;animation:fadeUp .55s ease-out forwards;}
+.animate-stagger>*:nth-child(1){animation-delay:.08s;}
+.animate-stagger>*:nth-child(2){animation-delay:.18s;}
+.animate-stagger>*:nth-child(3){animation-delay:.28s;}
+.animate-stagger>*:nth-child(4){animation-delay:.38s;}
+.animate-stagger>*:nth-child(5){animation-delay:.48s;}
+.animate-stagger>*:nth-child(6){animation-delay:.58s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="ic-lead" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.7-3.2 2.9-5 5.5-5s4.8 1.8 5.5 5"/><path d="M16.5 4.5l4 4M20.5 4.5l-4 4"/></g></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.3 13.5h2M11 13.5h2M14.7 13.5h2M7.3 17h2M11 17h2"/></g></symbol>
+<symbol id="ic-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="M3 10h18"/><path d="M6.5 14.5h4"/></g></symbol>
+<symbol id="ic-phone-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.2h2"/></g></symbol>
+<symbol id="ic-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M8.5 12.5h7M8.5 15.8h7M8.5 19h4"/></g></symbol>
+<symbol id="ic-barchart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10.5M9.5 20V4M15 20v-7M20 20v-3.3"/><path d="M2.5 20.5h19"/></g></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17v-5a6 6 0 0 1 12 0v5l1.7 2.3H4.3z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+<symbol id="ic-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 1.3 5 4.4 5 9 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4.6 2-7.7 5-9z"/><circle cx="12" cy="10.5" r="1.7"/><path d="M9 17.5l-2.5 3M15 17.5l2.5 3"/></g></symbol>
+<symbol id="ic-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.3"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="ic-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z"/><path d="M12.8 14.8L21 3"/></g></symbol>
+<symbol id="ic-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h15a3 3 0 0 1 3 3V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5H16"/><path d="M16 13h3.5"/><circle cx="17.3" cy="13" r="0.9" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="ic-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.5-5.8M20 12a8 8 0 0 1-13.5 5.8"/><path d="M17 3v4h-4M7 21v-4h4"/></g></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.8-3 8.2-7 9.5-4-1.3-7-4.7-7-9.5V6z"/><path d="M9 12l2 2 4-4.5"/></g></symbol>
+<symbol id="ic-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h11v10h-11z"/><path d="M13.5 9.5h4l3 3.5v3h-7z"/><circle cx="6.5" cy="17.8" r="1.8"/><circle cx="16.8" cy="17.8" r="1.8"/></g></symbol>
+<symbol id="ic-callphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a13 13 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2C10.5 19 5 13.5 4.5 5.7A2 2 0 0 1 6.5 3.5z"/></g></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></g></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></g></symbol>
+<symbol id="ic-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
+<symbol id="ic-factory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l5 3V10l5 3V6l6 3v11z"/><path d="M3 20h18"/><path d="M7 16.5h1.5M11 16.5h1.5M15 16.5h1.5"/></g></symbol>
+<symbol id="ic-return" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5V3"/><path d="M5 7a9 9 0 1 1-2 5.7"/><path d="M11.5 9.5L14 12l-2.5 2.5"/></g></symbol>
+</defs>
+</svg>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="slide-deck">
+
+<!-- 1. HOOK -->
+<div class="slide active">
+  <div class="slide-content">
+    <div class="logo-lockup" style="margin-bottom:10px;">
+      <img class="logo-badge" id="heroLogo" alt="GO CRM">
+      <span class="logo-word">GO PROPERTY <em>AI</em></span>
+    </div>
+    <span style="color:var(--muted);font-size:clamp(12px,1.2vw,15px);letter-spacing:.04em;margin-bottom:6px;">Sistem de automatizare pe Telegram pentru afaceri</span>
+    <span class="eyebrow">Pregătit special pentru <span class="brod-mark lg">BRODETCHI</span></span>
+    <h1 class="slide-title">Din 1995, pâine proaspătă zilnic<br><span class="grad">în 70% din Moldova.</span></h1>
+    <p class="subtitle">Șapte direcții — panificație, patiserie, cofetărie, culinărie, morărit, HoReCa și catering. Comenzile de seară, planul de producție pe schimburi, flota pe rute și retururile de produs perisabil — sistemul le ține pe toate într-un singur loc, în Telegram, fără un caiet și fără un apel în plus.</p>
+    <div class="contact" style="margin-top:26px;">
+      <span>Sistem în lucru real la companii din Moldova · 100% în Telegram, fără instalări</span>
+    </div>
+  </div>
+</div>
+
+<!-- 2. PROBLEM -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Problema</span>
+    <h2 class="section-h">Unde se pierd banii într-o producție cu livrare zilnică</h2>
+    <div class="row-list animate-stagger" style="margin-top:14px;">
+      <div class="row"><span class="x">✕</span><div class="t"><strong>Comenzile de la sute de magazine și parteneri HoReCa, pe telefon și WhatsApp</strong><span>Fiecare magazin sună seara ce vrea mâine. Un mesaj pierdut = marfă lipsă sau marfă în plus care se întoarce.</span></div></div>
+      <div class="row"><span class="x">✕</span><div class="t"><strong>Planul de producție refăcut manual în fiecare noapte</strong><span>Cantitățile pe schimb se adună de mână din zeci de comenzi. Greșeala de calcul se plătește în retururi.</span></div></div>
+      <div class="row"><span class="x">✕</span><div class="t"><strong>Rutele și retururile — în capul dispecerului</strong><span>Flota pe zeci de rute, în cinci raioane. Cine ce a livrat, cât s-a întors și de ce — se află abia la închiderea zilei.</span></div></div>
+      <div class="row"><span class="x">✕</span><div class="t"><strong>Directorul află situația la telefon, nu live</strong><span>Vânzări pe zonă, retururi pe produs, restanțe la plată — informația e împrăștiată între agenți, dispecerat și contabilitate.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. COST OF INACTION -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Costul inacțiunii</span>
+    <h2 class="section-h">Fiecare zi fără automatizare = marfă întoarsă și ore pierdute</h2>
+    <div class="chart-box"><canvas id="chartCost"></canvas></div>
+    <p class="note">Exemplu ilustrativ, nu date BRODETCHI — la audit calculăm exact pe volumul vostru real de comenzi, rute și retururi.</p>
+  </div>
+</div>
+
+<!-- 4. PHILOSOPHY -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Cum lucrăm</span>
+    <h2 class="slide-title" style="font-size:clamp(26px,4.2vw,50px);">Nu vă vindem un soft.<br><span class="grad">Știm unde să batem.</span></h2>
+    <p class="subtitle" style="max-width:860px;">O fabrică se oprește și nimeni nu o poate porni. Vine un meșter bătrân, ascultă motorul, bate o singură dată cu ciocanul — totul pornește. Factura: 1.000 €. <i>„Pentru o lovitură de ciocan?!"</i> — <i>„Lovitura costă 1 €. Restul e pentru că am știut <b style="color:var(--text);">unde</b> să bat."</i></p>
+    <div class="steps animate-stagger" style="margin-top:14px;grid-template-columns:repeat(3,1fr);">
+      <div class="step"><div class="num">1</div><h3>Diagnoză</h3><p>Ascultăm cum curg comenzile, producția, rutele și retururile la BRODETCHI — fără pitch, doar întrebări.</p></div>
+      <div class="step"><div class="num">2</div><h3>Lovitura exactă</h3><p>Automatizăm doar procesele unde chiar pierdeți timp și marfă — nici mai mult, nici mai puțin.</p></div>
+      <div class="step"><div class="num">3</div><h3>Rezultat</h3><p>Implementăm și măsurăm marfa salvată și orele recuperate. Decizia rămâne a voastră.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. SOLUTION -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="kicker">◆ Soluția</span>
+    <h2 class="slide-title" style="font-size:clamp(28px,4.4vw,54px);">Turnul de control<br><span class="grad">al distribuției BRODETCHI</span></h2>
+    <p class="subtitle">Fiecare comandă, fiecare lot de producție, fiecare mașină pe rută și fiecare retur — pe telefonul directorului, fără să sune pe nimeni. Totul în Telegram, aplicația pe care echipa și clienții o au deja instalată.</p>
+    <div class="stats" style="margin-top:24px;">
+      <div class="stat"><div class="n grad">live</div><div class="l">comenzile de mâine, adunate automat pe fiecare client</div></div>
+      <div class="stat"><div class="n grad">auto</div><div class="l">planul de producție pe schimb + rutele de livrare</div></div>
+      <div class="stat"><div class="n grad-gold">0</div><div class="l">retururi pierdute din evidență</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. MODULES -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Ce primiți din prima zi</span>
+    <h2 class="section-h" style="font-size:clamp(20px,2.6vw,32px);">Module deja construite și folosite de companii reale</h2>
+    <div class="grid g4 compact animate-stagger" style="margin-top:10px;">
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-lead"/></svg></span><h3>Fișă unică per client B2B</h3><p>Fiecare magazin și partener HoReCa cu istoric de comenzi, agent responsabil, corespondență și apeluri — totul într-un loc.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-file"/></svg></span><h3>Oferte cu calcul automat</h3><p>Ofertă profesională în minute pentru un client nou sau un contract de catering — cantități și preț calculate, nu bătute de mână.</p></div>
+      <div class="card hl"><span class="topbar"></span><span class="ic"><svg><use href="#ic-card"/></svg></span><h3>Confirmare plată din poza bonului</h3><p>Clientul trimite poza transferului → suma detectată automat, sold actualizat instant. Restanțele apar în raportul zilnic.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-truck"/></svg></span><h3>Sarcini pe echipe cu butoane</h3><p>Schimburi, șoferi, agenți — sarcina ajunge la om cu un buton „Preluat / Gata". Fără telefoane de coordonare.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-phone-app"/></svg></span><h3>Portal client „Comenzile mele"</h3><p>Magazinul își vede singur comenzile, soldul și facturile din telefon — mai puține apeluri la agenți.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-barchart"/></svg></span><h3>Rapoarte de director</h3><p>Vânzări pe zonă și pe agent, retururi pe produs, restanțe, încasări — live, pe fiecare zi și pe fiecare lună.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-bell"/></svg></span><h3>Reamintiri & restanțe</h3><p>Clientul primește reamintire înainte de scadență; restanțele apar în raportul de dimineață, nu la inventar.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-shield"/></svg></span><h3>Datele clienților, protejate</h3><p>Raport de securitate conform Legii 133/2011 inclus + pregătire pentru noua lege a datelor (în vigoare din 23 august 2026).</p></div>
+    </div>
+    <p class="note" style="margin-top:8px;">Bilingv RO/RU nativ — fiecare client și angajat alege limba lui.</p>
+  </div>
+</div>
+
+<!-- 7. NEW MODULE: DISTRIBUTIE -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Modul nou · construit pentru producători cu livrare zilnică</span>
+    <h2 class="section-h" style="font-size:clamp(20px,2.7vw,34px);">Distribuție: de la comanda de seară la retur, fără caiet</h2>
+    <div class="pipeline">
+      <span class="ph done">Comandă recurentă</span><span class="arr">→</span>
+      <span class="ph now">Plan producție pe schimb</span><span class="arr">→</span>
+      <span class="ph">Încărcare pe rute</span><span class="arr">→</span>
+      <span class="ph">Livrare confirmată</span><span class="arr">→</span>
+      <span class="ph">Retururi</span><span class="arr">→</span>
+      <span class="ph">Facturare</span>
+    </div>
+    <div class="grid g3 compact animate-stagger" style="margin-top:12px;">
+      <div class="card hl"><span class="topbar"></span><span class="ic"><svg><use href="#ic-refresh"/></svg></span><h3>Comenzi recurente per client</h3><p>Fiecare magazin are șablonul lui zilnic; comanda de mâine se propune singură, clientul doar confirmă sau ajustează.</p></div>
+      <div class="card hl"><span class="topbar"></span><span class="ic"><svg><use href="#ic-factory"/></svg></span><h3>Plan de producție automat</h3><p>La ora de tăiere a comenzilor, sistemul adună cantitățile pe sortiment și schimb — planul e gata, fără Excel de noapte.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-truck"/></svg></span><h3>Rute & încărcare</h3><p>Comenzile se grupează pe rute și mașini; șoferul vede lista lui, confirmă livrarea cu un buton la fiecare punct.</p></div>
+      <div class="card hl"><span class="topbar"></span><span class="ic"><svg><use href="#ic-return"/></svg></span><h3>Retururi pe produs</h3><p>Produsul perisabil întors se înregistrează pe loc, pe client și sortiment — vezi imediat unde produci prea mult.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-box"/></svg></span><h3>Stoc materie primă + forecast</h3><p>Făina și materia primă intră din poza facturii; consumul estimat din plan te anunță înainte să rămâi fără.</p></div>
+      <div class="card"><span class="topbar"></span><span class="ic"><svg><use href="#ic-barchart"/></svg></span><h3>Marja reală pe rută</h3><p>Vândut minus retur, pe fiecare rută și agent — vezi rutele care aduc bani și pe cele care doar consumă motorină.</p></div>
+    </div>
+    <p class="note" style="margin-top:10px;">Pornim cu un pilot pe o singură rută — dacă echipa nu-l adoptă, nu plătiți extinderea.</p>
+  </div>
+</div>
+
+<!-- 8. ORGANIGRAMA -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Structura, așa cum o vede sistemul</span>
+    <h2 class="section-h" style="font-size:clamp(20px,2.7vw,34px);">Fiecare departament cu șeful lui, fiecare rol cu meniul lui</h2>
+    <div class="org">
+      <div class="org-head">Director general</div>
+      <div class="org-row animate-stagger">
+        <div class="org-node"><b>Șef Producție</b><span>schimburi · brutari · patiseri · morărit</span></div>
+        <div class="org-node"><b>Șef Logistică</b><span>dispecerat · flotă · retururi</span></div>
+        <div class="org-node"><b>Șef Vânzări</b><span>agenți pe zone · sute de clienți</span></div>
+        <div class="org-node"><b>Șef HoReCa & catering</b><span>cafenele proprii · instituții</span></div>
+      </div>
+      <div class="org-row animate-stagger">
+        <div class="org-node"><b>Șef Aprovizionare</b><span>materie primă · furnizori</span></div>
+        <div class="org-node"><b>Marketing</b><span>promoții · campanii</span></div>
+        <div class="org-node"><b>Contabil-șef</b><span>facturi · încasări · restanțe</span></div>
+        <div class="org-node"><b>HR</b><span>pontaj · sarcini · concedii</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px;">Directorul pune sarcini oricui și vede rapoarte pe fiecare șef. Fiecare rol primește exact meniul lui — nici mai mult, nici mai puțin.</p>
+  </div>
+</div>
+
+<!-- 9. HOW IT WORKS -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Cum funcționează</span>
+    <h2 class="section-h">De la zero la sistem funcțional, fără să opriți producția</h2>
+    <div class="steps animate-stagger" style="margin-top:16px;">
+      <div class="step"><div class="num">1</div><h3>Audit gratuit (1 oră)</h3><p>O discuție despre fluxul vostru real: comenzi, producție, rute, retururi. Verificăm și ce aveți deja (1C, Excel).</p></div>
+      <div class="step"><div class="num">2</div><h3>Configurare (2–3 săptămâni)</h3><p>Setăm modulele pe procesul BRODETCHI, importăm clienții și șabloanele de comandă — nu pierdeți istoricul.</p></div>
+      <div class="step"><div class="num">3</div><h3>Lansare + pilot Distribuție</h3><p>Instruim echipa (10 minute — e Telegram), pornim pilotul pe o rută și un schimb.</p></div>
+      <div class="step"><div class="num">4</div><h3>Suport lunar</h3><p>Mentenanță, ajustări și funcții noi — incluse în abonament. Sistemul crește odată cu voi.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 10. DIFFERENTIATORS -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">De ce noi</span>
+    <h2 class="section-h">Avantaje care contează pentru o producție cu livrare zilnică</h2>
+    <div class="grid g3 animate-stagger" style="margin-top:14px;">
+      <div class="card"><span class="ic"><svg><use href="#ic-target"/></svg></span><h3>Pe procesul vostru</h3><p>Nu un soft generic. Construim exact pe cum lucrează BRODETCHI: comenzi recurente, producție pe schimb, rute, retururi.</p></div>
+      <div class="card"><span class="ic"><svg><use href="#ic-plane"/></svg></span><h3>Pe Telegram</h3><p>Zero curbă de învățare: agenții, șoferii și clienții au deja aplicația. Fără licențe per utilizator, fără instalări.</p></div>
+      <div class="card"><span class="ic"><svg><use href="#ic-wallet"/></svg></span><h3>Cost fix, previzibil</h3><p>Un preț pe firmă, nu per utilizator. 20 de utilizatori sau 500 — costul nu se mișcă.</p></div>
+      <div class="card"><span class="ic"><svg><use href="#ic-refresh"/></svg></span><h3>Lângă ce aveți deja</h3><p>Nu înlocuim 1C sau contabilitatea — suntem stratul de control și comunicare de deasupra lor.</p></div>
+      <div class="card"><span class="ic"><svg><use href="#ic-rocket"/></svg></span><h3>Rapid</h3><p>Sistem funcțional în 2–3 săptămâni, nu proiect IT de un an cu buget care explodează.</p></div>
+      <div class="card"><span class="ic"><svg><use href="#ic-shield"/></svg></span><h3>Datele, protejate</h3><p>Raport de securitate conform Legii 133/2011 inclus + pregătire pentru noua lege a datelor personale (23 august 2026).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 11. COMPARISON -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Comparație onestă</span>
+    <h2 class="section-h">Noi vs. amoCRM vs. Bitrix24</h2>
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th class="dim"></th>
+          <th class="col-us">GO CRM</th>
+          <th>amoCRM / Kommo</th>
+          <th>Bitrix24</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim">Model de plată</td>
+          <td class="col-us">Preț fix pe firmă</td>
+          <td>Per utilizator (min. 6 luni)</td>
+          <td>Pe paliere de useri</td>
+        </tr>
+        <tr>
+          <td class="dim">Comenzi recurente + plan de producție</td>
+          <td class="col-us"><span class="yes">✓ Inclus</span></td>
+          <td><span class="no">✗</span></td>
+          <td><span class="no">✗</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Rute de livrare + retururi pe produs</td>
+          <td class="col-us"><span class="yes">✓ Inclus</span></td>
+          <td><span class="no">✗</span> doar custom</td>
+          <td><span class="no">✗</span> doar custom</td>
+        </tr>
+        <tr>
+          <td class="dim">Confirmare plată din poza bonului</td>
+          <td class="col-us"><span class="yes">✓ Inclus</span></td>
+          <td><span class="no">✗</span></td>
+          <td><span class="no">✗</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Dezvoltare custom necesară</td>
+          <td class="col-us"><span class="yes">Nu — configurat pe BRODETCHI</span></td>
+          <td>+2000–6000 €</td>
+          <td>+2000–6000 €</td>
+        </tr>
+        <tr>
+          <td class="dim">Costul crește cu echipa</td>
+          <td class="col-us"><span class="yes">✗ Nu</span></td>
+          <td><span class="no">✓ Da</span></td>
+          <td>la palier</td>
+        </tr>
+        <tr>
+          <td class="dim">Export complet al datelor la renunțare</td>
+          <td class="col-us"><span class="yes">✓ Inclus, oricând</span></td>
+          <td>posibil, cu cost/timp</td>
+          <td>posibil, cu cost/timp</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:12px;">Suntem sinceri: dacă vă trebuie doar un inbox de mesaje, amoCRM e mai potrivit. Dacă vă trebuie controlul comenzilor, producției și rutelor — asta facem noi și ei nu.</p>
+  </div>
+</div>
+
+<!-- 12. PRICING -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Investiție</span>
+    <h2 class="section-h">Prețuri clare, fără surprize</h2>
+    <div class="grid g3" style="margin-top:14px;align-items:stretch;">
+      <div class="price-card">
+        <div class="tier">Integrare</div>
+        <div class="amt">3500 € <small>o singură dată</small></div>
+        <p style="color:var(--muted);font-size:13px;">Configurare completă pe procesele BRODETCHI + lansare + instruirea echipei.</p>
+        <ul>
+          <li>Modulul Distribuție inclus</li>
+          <li>Import clienți & șabloane de comandă</li>
+          <li>Instruire echipă + pilot pe o rută</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="tier">Licență</div>
+        <div class="amt">220 € <small>/ lună</small></div>
+        <p style="color:var(--muted);font-size:13px;">Sistemul rulează 24/7, mentenanță și suport incluse.</p>
+        <ul>
+          <li>Hosting & funcționare 24/7</li>
+          <li>Suport și ajustări</li>
+          <li>Actualizări incluse</li>
+        </ul>
+      </div>
+      <div class="price-card featured" style="position:relative;">
+        <span class="badge">Economisești 1640 €</span>
+        <div class="tier grad-gold">Pachet anual</div>
+        <div class="amt"><span style="text-decoration:line-through;color:var(--muted);font-size:.6em;">6140 €</span> 4500 € <small>achitat integral</small></div>
+        <p style="color:var(--muted);font-size:13px;">Integrare + 12 luni licență, plătite o singură dată.</p>
+        <ul>
+          <li>Integrare completă inclusă</li>
+          <li>12 luni licență incluse</li>
+          <li>Suport prioritar</li>
+          <li>Cel mai bun preț total</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px;">Separat: integrare 3500 € + 12 × 220 € = 6140 €. Pachetul anual = 4500 € → economisești 1640 €. Facturare în MDL la curs de vânzare MAIB. Ofertă valabilă până la 31.07.2026.</p>
+  </div>
+</div>
+
+<!-- 13. OBJECTIONS -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="eyebrow">Întrebări frecvente</span>
+    <h2 class="section-h">„Și dacă...?"</h2>
+    <div class="grid g2 animate-stagger" style="margin-top:14px;">
+      <div class="card"><h3>„Comenzile le luăm și acum, pe telefon."</h3><p>Telefonul nu propune singur comanda de mâine, nu adună planul de producție și nu vă spune ce s-a întors pe fiecare rută. Sistemul face toate trei, singur.</p></div>
+      <div class="card"><h3>„Avem deja 1C."</h3><p>Perfect — nu-l înlocuim. 1C rămâne pentru contabilitate și stocuri; noi suntem stratul de comenzi, producție, rute și comunicare cu clientul.</p></div>
+      <div class="card"><h3>„Agenții noștri știu clienții pe de rost."</h3><p>Iar când un agent pleacă, pleacă și clienții din capul lui. În sistem, fișa fiecărui client rămâne a firmei: istoric, comenzi, sold.</p></div>
+      <div class="card"><h3>„Șoferii nu vor apăsa butoane."</h3><p>Un buton „Livrat / Retur" = 2 secunde, în aplicația pe care o au deja. De asta pornim cu pilot pe o rută — dovada se face pe traseu, nu în prezentare.</p></div>
+      <div class="card"><h3>„Cum migrăm ce avem?"</h3><p>Import asistat la lansare: clienții, șabloanele de comandă și soldurile intră în sistem — nu pierdeți istoricul.</p></div>
+      <div class="card"><h3>„Dacă renunț, rămân cu datele blocate?"</h3><p>Nu — export complet oricând, fără cost ascuns. Datele BRODETCHI rămân ale BRODETCHI.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 14. CTA -->
+<div class="slide">
+  <div class="slide-content">
+    <span class="kicker">◆ Diagnoză gratuită · fără obligații</span>
+    <h2 class="slide-title" style="font-size:clamp(30px,4.8vw,58px);">Câtă marfă se întoarce zilnic<br><span class="grad-gold">fără să știți exact de ce?</span></h2>
+    <p class="subtitle">O discuție de 30 de minute în care vă arătăm exact unde pierdeți marfă și ore — cu demo-ul pornit, pe telefonul vostru. Voi decideți. Fără obligații.</p>
+    <span class="cta-btn">Programează diagnoza →</span>
+    <div class="contact" style="margin-top:22px;">
+      <span><svg class="ico"><use href="#ic-callphone"/></svg><b>+373 79 070 150</b></span>
+      <span><svg class="ico"><use href="#ic-mail"/></svg><b>office@goproperty.digital</b></span>
+      <span><svg class="ico"><use href="#ic-plane"/></svg><b>t.me/prezentaregocrm_bot</b></span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.slide-deck -->
+
+<div class="nav-controls">
+  <button class="nav-btn" onclick="prevSlide()">←</button>
+  <span class="slide-counter"><span id="current">1</span> / <span id="total">14</span></span>
+  <button class="nav-btn" onclick="nextSlide()">→</button>
+</div>
+
+<script>
+let current=1;
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+document.getElementById('total').textContent=total;
+let chartsDone={};
+
+function buildCharts(){
+  const active=slides[current-1];
+  if(active.querySelector('#chartCost')&&!chartsDone.cost){
+    chartsDone.cost=true;
+    new Chart(document.getElementById('chartCost'),{
+      type:'bar',
+      data:{labels:['Preluare comenzi','Plan producție','Rute & livrare','Retururi','Rapoarte'],
+        datasets:[
+          {label:'Manual (ore/zi)',data:[4,3,3.5,2.5,1.5],backgroundColor:'rgba(132,146,173,.55)',borderRadius:6},
+          {label:'Automatizat (ore/zi)',data:[0.7,0.3,0.7,0.4,0.2],backgroundColor:'rgba(214,172,85,.9)',borderRadius:6}
+        ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{labels:{color:'#EAF0FA',font:{family:'Inter'}}}},
+        scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8492AD'}},
+          y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8492AD'},beginAtZero:true}}}
+    });
+  }
+}
+
+function fitSlide(){
+  const s=slides[current-1];
+  const c=s.querySelector('.slide-content');
+  if(!c) return;
+  c.style.zoom='';
+  const cs=getComputedStyle(s);
+  const avail=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const need=c.scrollHeight;
+  if(need>avail) c.style.zoom=Math.max(.5,(avail/need)*.98);
+}
+function showSlide(n){
+  if(n<1)n=1;if(n>total)n=total;current=n;
+  slides.forEach((s,i)=>s.classList.toggle('active',i===n-1));
+  document.getElementById('current').textContent=n;
+  document.getElementById('progressBar').style.width=(n/total*100)+'%';
+  buildCharts();
+  fitSlide();
+}
+window.addEventListener('resize',fitSlide);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSlide);
+const LOGO="data:image/png;base64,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";
+document.getElementById('heroLogo').src=LOGO;
+slides.forEach((s,i)=>{
+  if(i===0)return;
+  const c=document.createElement('div');c.className='logo-corner';c.innerHTML='<img class="lc-badge" src="'+LOGO+'" alt=""><span class="lc-word">GO PROPERTY <em>AI</em></span>';s.appendChild(c);
+  const cl=document.createElement('div');cl.className='client-corner';cl.innerHTML='pentru <span class="brod-mark sm">BRODETCHI</span>';s.appendChild(cl);
+});
+
+function nextSlide(){showSlide(current+1);}
+function prevSlide(){showSlide(current-1);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextSlide();}
+  if(e.key==='ArrowLeft'){e.preventDefault();prevSlide();}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-controls'))nextSlide();});
+showSlide(parseInt((location.hash||'').replace('#s=',''),10)||1);
+</script>
+</body>
+</html>
